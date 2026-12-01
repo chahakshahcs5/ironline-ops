@@ -102,7 +102,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "CMake build failed." }
 
     if ($RunTests) {
-        ctest --preset $Preset --output-on-failure
+        ctest --preset $Preset --output-on-failure --timeout 120
         if ($LASTEXITCODE -ne 0) { throw "CTest failed." }
     }
 

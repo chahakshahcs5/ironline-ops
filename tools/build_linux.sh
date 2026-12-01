@@ -71,7 +71,7 @@ fi
 cmake --build --preset "$PRESET"
 
 if [[ "$RUN_TESTS" -eq 1 ]]; then
-  ctest --preset "$PRESET" --output-on-failure
+  ctest --preset "$PRESET" --output-on-failure --timeout 120
 fi
 
 BIN_DIR="$BUILD_DIR/bin"

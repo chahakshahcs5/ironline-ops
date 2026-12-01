@@ -18,6 +18,7 @@
 #include "gameplay/weapons/WeaponConfig.hpp"
 
 #include <atomic>
+#include <cerrno>
 #include <chrono>
 #include <cmath>
 #include <cstring>
@@ -284,17 +285,24 @@ public:
 
     void Stop() {
         m_running.store(false);
-        if (m_listenSock != ~uintptr_t(0)) {
+        const uintptr_t sock = m_listenSock.load();
+        if (sock != ~uintptr_t(0)) {
 #if defined(_WIN32)
-            closesocket(static_cast<SOCKET>(m_listenSock));
+            m_listenSock.store(~uintptr_t(0));
+            closesocket(static_cast<SOCKET>(sock));
 #else
-            close(static_cast<int>(m_listenSock));
+            shutdown(static_cast<int>(sock), SHUT_RDWR);
 #endif
-            m_listenSock = ~uintptr_t(0);
         }
         if (m_thread.joinable()) {
             m_thread.join();
         }
+#if !defined(_WIN32)
+        const uintptr_t posixSock = m_listenSock.exchange(~uintptr_t(0));
+        if (posixSock != ~uintptr_t(0)) {
+            close(static_cast<int>(posixSock));
+        }
+#endif
     }
 
     uint16_t Port() const { return m_port; }
@@ -307,12 +315,29 @@ public:
 private:
     void ServeLoop() {
         while (m_running.load()) {
+            const uintptr_t sock = m_listenSock.load();
+            if (sock == ~uintptr_t(0)) break;
 #if defined(_WIN32)
-            SOCKET client = accept(static_cast<SOCKET>(m_listenSock), nullptr, nullptr);
+            SOCKET client = accept(static_cast<SOCKET>(sock), nullptr, nullptr);
             if (client == INVALID_SOCKET) break;
 #else
-            int client = accept(static_cast<int>(m_listenSock), nullptr, nullptr);
-            if (client < 0) break;
+            struct pollfd pfd{};
+            pfd.fd = static_cast<int>(sock);
+            pfd.events = POLLIN;
+            const int pr = poll(&pfd, 1, 25);
+            if (pr < 0) {
+                if (errno == EINTR) continue;
+                break;
+            }
+            if (pr == 0) continue;
+            if ((pfd.revents & (POLLERR | POLLHUP | POLLNVAL)) != 0 && (pfd.revents & POLLIN) == 0) {
+                break;
+            }
+            int client = accept(static_cast<int>(sock), nullptr, nullptr);
+            if (client < 0) {
+                if (errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK) continue;
+                break;
+            }
 #endif
             std::string raw;
             char buf[4096];
@@ -380,7 +405,7 @@ private:
     int m_status = 200;
     std::string m_responseJson;
     uint16_t m_port = 0;
-    uintptr_t m_listenSock = ~uintptr_t(0);
+    std::atomic<uintptr_t> m_listenSock{~uintptr_t(0)};
     std::atomic<bool> m_running{false};
     std::thread m_thread;
     mutable std::mutex m_mutex;
