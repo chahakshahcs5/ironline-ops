@@ -1,0 +1,7 @@
+Verified CC0-1.0 / Public Domain Audio Sources:
+- The Free Firearm Sound Library by Ben Jaszczak (CC0-1.0, Master Tracks + Suppressed .300 BLK & PPQ)
+- Deases/GunLib Freesound CC0-1.0 subset (AWP by qubodup, Deagle by elliotlp, AK-47 by LeMudCrab,
+  RPG-7 by serotonin--deprived, explosion2 by IdkMrGarcia, ak47_reload, CLICK_47, Flashbang, Smoke)
+- Open Game SFX Index CC0-1.0 packs (Kenney Impact/Interface/RPG/Voiceover, Fantozzi Footsteps,
+  qubodup OGA Hits & Punches, artisticdude RPG Sound Pack, rubberduck 80 CC0 RPG SFX, 50 CC0 Sci-Fi SFX)
+- Internet Archive SSE_Library_BULLETS (CC0-1.0 Public Domain)
