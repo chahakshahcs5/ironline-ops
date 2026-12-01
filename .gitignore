@@ -1,0 +1,98 @@
+# Build & package outputs
+build/
+build-*/
+out/
+dist/
+cmake-build-*/
+vcpkg_installed/
+vcpkg_installed_*/
+.vcpkg/
+compile_commands.json
+
+# IDE & Editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+*.filters
+
+# Compiled binaries & shader caches
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.pdb
+*.obj
+*.o
+*.wasm
+*.js.mem
+*.data
+build_shaders/
+assets/shaders/compiled/
+tools/bin/
+
+# Python caches & virtualenvs
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Android Gradle, NDK & signing secrets/artifacts
+platforms/android/.gradle/
+platforms/android/.cxx/
+platforms/android/app/build/
+platforms/android/build/
+platforms/android/local.properties
+game/platforms/android/.gradle/
+game/platforms/android/.cxx/
+game/platforms/android/app/.cxx/
+game/platforms/android/app/build/
+game/platforms/android/build/
+game/platforms/android/local.properties
+**/.gradle/
+**/.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.mobileprovision
+
+# Backend / Node
+game/backend/**/node_modules/
+game/backend/**/dist/
+.env
+.env.*
+!.env.example
+
+# Logs, runtime state & crash dumps
+*.log
+*.dmp
+*.tmp
+*.bak
+logs/
+imgui.ini
+
+# Asset pipeline download caches & Blender backups
+.cache/
+tools/asset_pipeline/.cache/
+*.blend1
+tools/asset_pipeline/blender_sources/**/builds/_cache/
+
+# OS metadata files
+.DS_Store
+Thumbs.db
+Desktop.ini
