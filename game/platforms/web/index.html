@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141820" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Ironline Ops — 3D Tactical Arena</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      background: #141820;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #e6ecf5;
+    }
+    #canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      touch-action: none;
+      outline: none;
+    }
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(20, 24, 32, 0.92);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #loading-overlay.hidden {
+      opacity: 0;
+      display: none;
+    }
+    #loading-bar-wrap {
+      width: 280px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    #loading-bar {
+      width: 0%;
+      height: 100%;
+      background: #4fa3ff;
+      transition: width 0.1s linear;
+    }
+    #loading-status {
+      font-size: 14px;
+      color: #b7c3d6;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+  <div id="loading-overlay">
+    <div>Ironline Ops — Loading WebAssembly</div>
+    <div id="loading-bar-wrap"><div id="loading-bar"></div></div>
+    <div id="loading-status">Initializing...</div>
+  </div>
+  <script src="net_transport.js"></script>
+  <script>
+    (function () {
+      const overlay = document.getElementById('loading-overlay');
+      const statusEl = document.getElementById('loading-status');
+      const barEl = document.getElementById('loading-bar');
+      let maxDeps = 0;
+      let runtimeReady = false;
+      let lastMotionMs = 0;
+      let motionAttached = false;
+
+      function attachMotionListener() {
+        if (motionAttached || !('DeviceMotionEvent' in window)) return;
+        motionAttached = true;
+        window.addEventListener('devicemotion', function (ev) {
+          if (!runtimeReady || !ev || !ev.rotationRate || !window.Module || typeof window.Module._ironline_push_web_gyro !== 'function') {
+            return;
+          }
+          const now = performance.now();
+          const dt = (lastMotionMs > 0) ? Math.min(0.05, Math.max(0.001, (now - lastMotionMs) / 1000.0)) : 0.016;
+          lastMotionMs = now;
+          const rAlpha = ev.rotationRate.alpha || 0; // Z (screen normal) or deg/s
+          const rBeta  = ev.rotationRate.beta  || 0; // X (portrait pitch)
+          const rGamma = ev.rotationRate.gamma || 0; // Y (portrait yaw)
+          const angle = (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number')
+            ? window.screen.orientation.angle
+            : (typeof window.orientation === 'number' ? window.orientation : 0);
+
+          let yawRate = -rGamma;
+          let pitchRate = rBeta;
+          if (angle === 90) {
+            yawRate = -rBeta;
+            pitchRate = -rGamma;
+          } else if (angle === -90 || angle === 270) {
+            yawRate = rBeta;
+            pitchRate = rGamma;
+          } else if (angle === 180) {
+            yawRate = rGamma;
+            pitchRate = -rBeta;
+          }
+          if (Math.abs(yawRate) < 0.8) yawRate = 0;
+          if (Math.abs(pitchRate) < 0.8) pitchRate = 0;
+          if (yawRate !== 0 || pitchRate !== 0) {
+            window.Module._ironline_push_web_gyro(yawRate * dt, pitchRate * dt);
+          }
+        }, { passive: true });
+      }
+
+      window.ironlineRequestGyroPermission = function () {
+        if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+          DeviceMotionEvent.requestPermission().then(function (state) {
+            if (state === 'granted') attachMotionListener();
+          }).catch(function () {});
+        } else {
+          attachMotionListener();
+        }
+      };
+
+      const canvas = document.getElementById('canvas');
+      canvas.addEventListener('touchstart', function () {
+        if (runtimeReady && window.Module && typeof window.Module._ironline_set_web_touch === 'function') {
+          window.Module._ironline_set_web_touch(1);
+        }
+        if (!motionAttached && (typeof DeviceMotionEvent === 'undefined' || typeof DeviceMotionEvent.requestPermission !== 'function')) {
+          attachMotionListener();
+        }
+      }, { passive: true });
+
+      window.Module = {
+        canvas: canvas,
+        setStatus: function (text) {
+          if (!text) {
+            overlay.classList.add('hidden');
+            return;
+          }
+          const m = text.match(/([^(]+)\((\d+(?:\.\d+)?)\/(\d+)\)/);
+          if (m) {
+            const loaded = parseFloat(m[2]);
+            const total = parseFloat(m[3]);
+            if (total > 0) {
+              barEl.style.width = Math.min(100, (loaded / total) * 100).toFixed(1) + '%';
+            }
+            statusEl.textContent = m[1].trim() + ' (' + Math.round(loaded / 1048576) + ' / ' + Math.round(total / 1048576) + ' MB)';
+          } else {
+            statusEl.textContent = text;
+          }
+        },
+        monitorRunDependencies: function (left) {
+          maxDeps = Math.max(maxDeps, left);
+          if (left === 0 && maxDeps > 0) {
+            barEl.style.width = '100%';
+            statusEl.textContent = 'Starting renderer...';
+          }
+        },
+        onRuntimeInitialized: function () {
+          runtimeReady = true;
+          attachMotionListener();
+          setTimeout(function () { overlay.classList.add('hidden'); }, 400);
+        },
+        onAbort: function (what) {
+          overlay.classList.remove('hidden');
+          statusEl.textContent = 'Aborted: ' + what;
+        }
+      };
+      window.addEventListener('error', function (ev) {
+        overlay.classList.remove('hidden');
+        statusEl.textContent = 'Error: ' + (ev.message || 'Unknown error');
+      });
+    })();
+  </script>
+  {{{ SCRIPT }}}
+</body>
+</html>

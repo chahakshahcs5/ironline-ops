@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ironline Ops
+Comment=Cross-Platform 3D Tactical FPS/TPS Arena
+Exec=fps_client
+Icon=ironline-ops
+Terminal=false
+Categories=Game;ActionGame;Shooter;
+StartupNotify=true
