@@ -1,0 +1,103 @@
+{
+  "arenas": [
+    {
+      "id": "training_compound",
+      "mapPath": "maps/training_compound.json",
+      "name": "Training Compound",
+      "environmentTag": "Tactical Proving Grounds · Daylight",
+      "description": "Symmetrical concrete tactical proving grounds with clean sightlines and center cover lanes.",
+      "biomeIndex": 0,
+      "accentColor": [0.24, 0.90, 0.71, 1.0],
+      "requiredXp": 0,
+      "requiredRank": 1
+    },
+    {
+      "id": "urban_courtyard",
+      "mapPath": "maps/urban_courtyard.json",
+      "name": "Urban Courtyard",
+      "environmentTag": "City Plaza · Golden Hour",
+      "description": "Sun-baked plaza flanked by twin masonry buildings, choke alleys, and central capture zones.",
+      "biomeIndex": 1,
+      "accentColor": [0.96, 0.65, 0.25, 1.0],
+      "requiredXp": 250,
+      "requiredRank": 1
+    },
+    {
+      "id": "cargo_depot",
+      "mapPath": "maps/cargo_depot.json",
+      "name": "Cargo Depot",
+      "environmentTag": "Shipping Yard · Coastal Overcast",
+      "description": "Dense shipping container yard built for fast close-quarters flanking and vertical ambush angles.",
+      "biomeIndex": 2,
+      "accentColor": [0.27, 0.73, 0.98, 1.0],
+      "requiredXp": 600,
+      "requiredRank": 2
+    },
+    {
+      "id": "industrial_foundry",
+      "mapPath": "maps/industrial_foundry.json",
+      "name": "Industrial Foundry",
+      "environmentTag": "Smelting Complex · Amber Dusk",
+      "description": "Heavy steel smelting facility with an elevated furnace core, catwalks, and mid-range corridors.",
+      "biomeIndex": 3,
+      "accentColor": [0.98, 0.27, 0.33, 1.0],
+      "requiredXp": 1100,
+      "requiredRank": 3
+    },
+    {
+      "id": "desert_outpost",
+      "mapPath": "maps/desert_outpost.json",
+      "name": "Desert Outpost",
+      "environmentTag": "Arid Bastion · Harsh Noon",
+      "description": "Fortified dune outpost with long-range sniper perches and armored perimeter bunkers.",
+      "biomeIndex": 4,
+      "accentColor": [0.92, 0.76, 0.37, 1.0],
+      "requiredXp": 1800,
+      "requiredRank": 3
+    },
+    {
+      "id": "arctic_outpost",
+      "mapPath": "maps/arctic_outpost.json",
+      "name": "Arctic Research Station",
+      "environmentTag": "Polar Sector · Overcast Snow",
+      "description": "High-latitude research facility with elevated comms platform, frosted lanes, and insulated pods.",
+      "biomeIndex": 2,
+      "accentColor": [0.42, 0.84, 0.98, 1.0],
+      "requiredXp": 2700,
+      "requiredRank": 4
+    },
+    {
+      "id": "metro_bunker",
+      "mapPath": "maps/metro_bunker.json",
+      "name": "Metro Transit Bunker",
+      "environmentTag": "Subway Concourse · Tunnel Lights",
+      "description": "Underground concrete rail station featuring dual boarding platforms, depressed trackbed, and mezzanine bridge.",
+      "biomeIndex": 0,
+      "accentColor": [0.36, 0.78, 0.98, 1.0],
+      "requiredXp": 3800,
+      "requiredRank": 5
+    },
+    {
+      "id": "skyline_helipad",
+      "mapPath": "maps/skyline_helipad.json",
+      "name": "Skyline Helipad",
+      "environmentTag": "Rooftop Penthouse · High Altitude",
+      "description": "High-altitude corporate helipad ring flanked by twin rooftop comms penthouses and exposed catwalks.",
+      "biomeIndex": 1,
+      "accentColor": [0.96, 0.62, 0.24, 1.0],
+      "requiredXp": 5200,
+      "requiredRank": 6
+    },
+    {
+      "id": "bio_greenhouse",
+      "mapPath": "maps/bio_greenhouse.json",
+      "name": "Botanical Conservatory",
+      "environmentTag": "Conservatory Biome · Overcast Flora",
+      "description": "Overgrown glass-ribbed botanical complex with moss-draped planters, terraced beds, and upper skywalks.",
+      "biomeIndex": 4,
+      "accentColor": [0.26, 0.90, 0.56, 1.0],
+      "requiredXp": 7000,
+      "requiredRank": 7
+    }
+  ]
+}

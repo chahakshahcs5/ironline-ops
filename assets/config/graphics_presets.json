@@ -1,0 +1,56 @@
+{
+  "presets": {
+    "Low": {
+      "renderScale": 0.65,
+      "msaaSamples": 0,
+      "shadowsEnabled": false,
+      "shadowResolution": 512,
+      "aoEnabled": false,
+      "bloomEnabled": false,
+      "fogEnabled": false,
+      "fogDensity": 0.0,
+      "acesToneMapping": false,
+      "lodBias": 2.0,
+      "maxDynamicLights": 2
+    },
+    "Medium": {
+      "renderScale": 0.90,
+      "msaaSamples": 0,
+      "shadowsEnabled": true,
+      "shadowResolution": 1024,
+      "aoEnabled": false,
+      "bloomEnabled": false,
+      "fogEnabled": true,
+      "fogDensity": 0.0032,
+      "acesToneMapping": true,
+      "lodBias": 1.0,
+      "maxDynamicLights": 4
+    },
+    "High": {
+      "renderScale": 1.0,
+      "msaaSamples": 2,
+      "shadowsEnabled": true,
+      "shadowResolution": 1536,
+      "aoEnabled": true,
+      "bloomEnabled": true,
+      "fogEnabled": true,
+      "fogDensity": 0.0045,
+      "acesToneMapping": true,
+      "lodBias": 0.0,
+      "maxDynamicLights": 8
+    },
+    "Ultra": {
+      "renderScale": 1.0,
+      "msaaSamples": 8,
+      "shadowsEnabled": true,
+      "shadowResolution": 4096,
+      "aoEnabled": true,
+      "bloomEnabled": true,
+      "fogEnabled": true,
+      "fogDensity": 0.0055,
+      "acesToneMapping": true,
+      "lodBias": -0.5,
+      "maxDynamicLights": 16
+    }
+  }
+}

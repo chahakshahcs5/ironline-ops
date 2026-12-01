@@ -1,0 +1,20 @@
+{
+  "window": {
+    "title": "Ironline Ops — 3D Tactical Arena",
+    "width": 1280,
+    "height": 720,
+    "fullscreen": true,
+    "borderless": true,
+    "vsync": false
+  },
+  "renderer": {
+    "backend": "auto"
+  },
+  "scene": {
+    "initialModel": "models/props/tactical_crate.glb"
+  },
+  "camera": {
+    "moveSpeed": 6.0,
+    "lookSensitivity": 0.14
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "desert_outpost",
+  "displayName": "Desert Outpost",
+  "visualModel": "models/maps/desert_outpost.glb",
+  "boundsMin": [
+    -25.0,
+    0.0,
+    -25.0
+  ],
+  "boundsMax": [
+    25.0,
+    5.2,
+    25.0
+  ],
+  "lighting": {
+    "sunDirection": [
+      0.52,
+      0.88,
+      0.24
+    ],
+    "sunColor": [
+      1.0,
+      0.94,
+      0.78
+    ],
+    "sunIntensity": 1.95,
+    "ambientColor": [0.20, 0.22, 0.27],
+    "envHdri": "textures/env/derelict_highway_noon_1k.hdr"
+  },
+  "navmesh": {
+    "cellSize": 0.25,
+    "cellHeight": 0.15,
+    "agentHeight": 1.8,
+    "agentRadius": 0.42,
+    "agentMaxClimb": 0.45,
+    "agentMaxSlopeDeg": 48.0
+  },
+  "spawnPoints": [
+    {
+      "team": 0,
+      "position": [
+        0.0,
+        0.2,
+        20.5
+      ],
+      "yawDeg": -90.0
+    },
+    {
+      "team": 0,
+      "position": [
+        -8.0,
+        0.2,
+        20.5
+      ],
+      "yawDeg": -90.0
+    },
+    {
+      "team": 0,
+      "position": [
+        8.0,
+        0.2,
+        20.5
+      ],
+      "yawDeg": -90.0
+    },
+    {
+      "team": 1,
+      "position": [
+        0.0,
+        0.2,
+        -20.5
+      ],
+      "yawDeg": 90.0
+    },
+    {
+      "team": 1,
+      "position": [
+        -8.0,
+        0.2,
+        -20.5
+      ],
+      "yawDeg": 90.0
+    },
+    {
+      "team": 1,
+      "position": [
+        8.0,
+        0.2,
+        -20.5
+      ],
+      "yawDeg": 90.0
+    }
+  ],
+  "patrolWaypoints": [
+    [
+      -5.0,
+      0.1,
+      0.0
+    ],
+    [
+      5.0,
+      0.1,
+      0.0
+    ],
+    [
+      -15.5,
+      0.1,
+      0.0
+    ],
+    [
+      15.5,
+      0.1,
+      0.0
+    ],
+    [
+      0.0,
+      0.1,
+      9.0
+    ],
+    [
+      0.0,
+      0.1,
+      -9.0
+    ]
+  ],
+  "objectives": [
+    {
+      "id": "zone_a",
+      "name": "Point A (South Gate)",
+      "position": [
+        0.0,
+        0.0,
+        9.5
+      ],
+      "radius": 3.8
+    },
+    {
+      "id": "zone_b",
+      "name": "Point B (West Trench)",
+      "position": [
+        -14.0,
+        0.0,
+        0.0
+      ],
+      "radius": 4.0
+    },
+    {
+      "id": "zone_c",
+      "name": "Point C (North Gate)",
+      "position": [
+        0.0,
+        0.0,
+        -9.5
+      ],
+      "radius": 3.8
+    }
+  ]
+}

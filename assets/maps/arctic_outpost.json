@@ -1,0 +1,47 @@
+{
+  "id": "arctic_outpost",
+  "displayName": "Arctic Research Station",
+  "visualModel": "models/maps/arctic_outpost.glb",
+  "boundsMin": [-24.0, 0.0, -24.0],
+  "boundsMax": [24.0, 5.5, 24.0],
+  "lighting": {
+    "sunDirection": [0.45, 0.72, 0.42],
+    "sunColor": [0.92, 0.96, 1.0],
+    "sunIntensity": 1.75,
+    "ambientColor": [0.24, 0.28, 0.35],
+    "envHdri": "textures/env/snow_field_1k.hdr"
+  },
+  "navmesh": {
+    "cellSize": 0.25,
+    "cellHeight": 0.15,
+    "agentHeight": 1.8,
+    "agentRadius": 0.42,
+    "agentMaxClimb": 0.45,
+    "agentMaxSlopeDeg": 48.0
+  },
+  "spawnPoints": [
+    { "team": 0, "position": [0.0, 0.2, 20.0], "yawDeg": -90.0 },
+    { "team": 0, "position": [-6.5, 0.2, 20.0], "yawDeg": -90.0 },
+    { "team": 0, "position": [6.5, 0.2, 20.0], "yawDeg": -90.0 },
+    { "team": 1, "position": [0.0, 0.2, -20.0], "yawDeg": 90.0 },
+    { "team": 1, "position": [-6.5, 0.2, -20.0], "yawDeg": 90.0 },
+    { "team": 1, "position": [6.5, 0.2, -20.0], "yawDeg": 90.0 }
+  ],
+  "patrolWaypoints": [
+    [0.0, 2.35, 0.0],
+    [0.0, 0.2, 11.0],
+    [0.0, 0.2, -11.0],
+    [-9.5, 0.2, 0.0],
+    [9.5, 0.2, 0.0],
+    [-11.5, 0.2, 9.5],
+    [11.5, 0.2, -9.5],
+    [-19.5, 0.2, -2.0],
+    [19.5, 0.2, 2.0]
+  ],
+  "objectives": [
+    { "id": "zone_a", "name": "Point A (South Lab)", "position": [-7.5, 0.0, 11.0], "radius": 4.0 },
+    { "id": "zone_b", "name": "Point B (Comms Deck)", "position": [0.0, 2.25, 0.0], "radius": 4.0 },
+    { "id": "zone_c", "name": "Point C (North Helipad)", "position": [7.5, 0.0, -11.0], "radius": 4.0 },
+    { "id": "zone_d", "name": "Point D (West Reactor)", "position": [-9.5, 0.0, -4.5], "radius": 3.8 }
+  ]
+}

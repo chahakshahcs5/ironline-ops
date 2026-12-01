@@ -1,0 +1,54 @@
+{
+  "id": "skyline_helipad",
+  "displayName": "Skyline Helipad",
+  "visualModel": "models/maps/skyline_helipad.glb",
+  "boundsMin": [-23.0, 0.0, -23.0],
+  "boundsMax": [23.0, 5.5, 23.0],
+  "lighting": {
+    "sunDirection": [0.58, 0.76, -0.28],
+    "sunColor": [1.0, 0.94, 0.88],
+    "sunIntensity": 1.85,
+    "ambientColor": [0.28, 0.34, 0.44],
+    "envHdri": "textures/env/homecoming_center_rooftop_1k.hdr"
+  },
+  "navmesh": {
+    "cellSize": 0.25,
+    "cellHeight": 0.15,
+    "agentHeight": 1.8,
+    "agentRadius": 0.42,
+    "agentMaxClimb": 0.45,
+    "agentMaxSlopeDeg": 48.0
+  },
+  "spawnPoints": [
+    { "team": 0, "position": [0.0, 0.2, 19.5], "yawDeg": -90.0 },
+    { "team": 0, "position": [-7.0, 0.2, 19.5], "yawDeg": -90.0 },
+    { "team": 0, "position": [7.0, 0.2, 19.5], "yawDeg": -90.0 },
+    { "team": 1, "position": [0.0, 0.2, -19.5], "yawDeg": 90.0 },
+    { "team": 1, "position": [-7.0, 0.2, -19.5], "yawDeg": 90.0 },
+    { "team": 1, "position": [7.0, 0.2, -19.5], "yawDeg": 90.0 }
+  ],
+  "patrolWaypoints": [
+    [0.0, 0.55, 0.0],
+    [0.0, 0.2, 10.5],
+    [0.0, 0.2, -10.5],
+    [-11.5, 2.35, 0.0],
+    [11.5, 2.35, 0.0],
+    [-9.5, 0.2, 9.5],
+    [9.5, 0.2, -9.5],
+    [-19.0, 0.2, 0.0],
+    [19.0, 0.2, 0.0]
+  ],
+  "objectives": [
+    { "id": "zone_a", "name": "Point A (South Lounge)", "position": [-7.5, 0.0, 12.0], "radius": 4.0 },
+    { "id": "zone_b", "name": "Point B (Center Helipad)", "position": [0.0, 0.45, 0.0], "radius": 4.4 },
+    { "id": "zone_c", "name": "Point C (North Approach)", "position": [7.5, 0.0, -12.0], "radius": 4.0 },
+    { "id": "zone_d", "name": "Point D (West Penthouse)", "position": [-11.5, 2.25, 0.0], "radius": 3.8 }
+  ],
+  "customProps": [
+    { "propType": "chainlink_fence", "position": [-5.2, 0.0, 14.5], "yawDeg": 0.0, "scale": 1.0, "halfExtents": [1.3, 1.0, 0.16], "surfaceType": 1 },
+    { "propType": "chainlink_fence", "position": [5.2, 0.0, -14.5], "yawDeg": 0.0, "scale": 1.0, "halfExtents": [1.3, 1.0, 0.16], "surfaceType": 1 },
+    { "propType": "propane_tank", "position": [-4.5, 0.0, -5.5], "yawDeg": 24.0, "scale": 1.0, "halfExtents": [0.34, 0.54, 0.34], "surfaceType": 1 },
+    { "propType": "generator", "position": [16.5, 0.0, 9.5], "yawDeg": -90.0, "scale": 1.0, "halfExtents": [0.68, 0.65, 0.52], "surfaceType": 1 },
+    { "propType": "security_camera", "position": [-14.2, 2.8, 4.5], "yawDeg": -120.0, "scale": 1.0, "halfExtents": [0.24, 0.24, 0.30], "surfaceType": 1 }
+  ]
+}

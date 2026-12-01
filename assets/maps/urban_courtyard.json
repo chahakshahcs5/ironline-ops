@@ -1,0 +1,158 @@
+{
+  "id": "urban_courtyard",
+  "displayName": "Urban Courtyard",
+  "visualModel": "models/maps/urban_courtyard.glb",
+  "boundsMin": [
+    -22.0,
+    0.0,
+    -22.0
+  ],
+  "boundsMax": [
+    22.0,
+    5.0,
+    22.0
+  ],
+  "lighting": {
+    "sunDirection": [
+      -0.48,
+      0.82,
+      0.3
+    ],
+    "sunColor": [
+      1.0,
+      0.92,
+      0.8
+    ],
+    "sunIntensity": 1.8,
+    "ambientColor": [0.20, 0.22, 0.27],
+    "envHdri": "textures/env/courtyard_1k.hdr"
+  },
+  "navmesh": {
+    "cellSize": 0.25,
+    "cellHeight": 0.15,
+    "agentHeight": 1.8,
+    "agentRadius": 0.42,
+    "agentMaxClimb": 0.45,
+    "agentMaxSlopeDeg": 48.0
+  },
+  "spawnPoints": [
+    {
+      "team": 0,
+      "position": [
+        0.0,
+        0.2,
+        18.0
+      ],
+      "yawDeg": -90.0
+    },
+    {
+      "team": 0,
+      "position": [
+        -6.0,
+        0.2,
+        18.0
+      ],
+      "yawDeg": -90.0
+    },
+    {
+      "team": 0,
+      "position": [
+        6.0,
+        0.2,
+        18.0
+      ],
+      "yawDeg": -90.0
+    },
+    {
+      "team": 1,
+      "position": [
+        0.0,
+        0.2,
+        -18.0
+      ],
+      "yawDeg": 90.0
+    },
+    {
+      "team": 1,
+      "position": [
+        -6.0,
+        0.2,
+        -18.0
+      ],
+      "yawDeg": 90.0
+    },
+    {
+      "team": 1,
+      "position": [
+        6.0,
+        0.2,
+        -18.0
+      ],
+      "yawDeg": 90.0
+    }
+  ],
+  "patrolWaypoints": [
+    [
+      -6.5,
+      0.1,
+      0.0
+    ],
+    [
+      6.5,
+      0.1,
+      0.0
+    ],
+    [
+      -16.0,
+      0.1,
+      0.0
+    ],
+    [
+      16.0,
+      0.1,
+      0.0
+    ],
+    [
+      0.0,
+      0.1,
+      9.0
+    ],
+    [
+      0.0,
+      0.1,
+      -9.0
+    ]
+  ],
+  "objectives": [
+    {
+      "id": "zone_a",
+      "name": "Point A (South Plaza)",
+      "position": [
+        0.0,
+        0.0,
+        11.0
+      ],
+      "radius": 3.8
+    },
+    {
+      "id": "zone_b",
+      "name": "Point B (Fountain)",
+      "position": [
+        -6.5,
+        0.0,
+        0.0
+      ],
+      "radius": 4.0
+    },
+    {
+      "id": "zone_c",
+      "name": "Point C (North Plaza)",
+      "position": [
+        0.0,
+        0.0,
+        -11.0
+      ],
+      "radius": 3.8
+    }
+  ]
+}

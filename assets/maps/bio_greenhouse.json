@@ -1,0 +1,55 @@
+{
+  "id": "bio_greenhouse",
+  "displayName": "Botanical Conservatory",
+  "visualModel": "models/maps/bio_greenhouse.glb",
+  "boundsMin": [-23.0, 0.0, -23.0],
+  "boundsMax": [23.0, 6.4, 23.0],
+  "lighting": {
+    "sunDirection": [0.46, 0.82, 0.34],
+    "sunColor": [0.94, 1.0, 0.90],
+    "sunIntensity": 1.72,
+    "ambientColor": [0.25, 0.34, 0.28],
+    "envHdri": "textures/env/forest_grove_1k.hdr"
+  },
+  "navmesh": {
+    "cellSize": 0.25,
+    "cellHeight": 0.15,
+    "agentHeight": 1.8,
+    "agentRadius": 0.42,
+    "agentMaxClimb": 0.45,
+    "agentMaxSlopeDeg": 48.0
+  },
+  "spawnPoints": [
+    { "team": 0, "position": [0.0, 0.2, 19.5], "yawDeg": -90.0 },
+    { "team": 0, "position": [-6.5, 0.2, 19.5], "yawDeg": -90.0 },
+    { "team": 0, "position": [6.5, 0.2, 19.5], "yawDeg": -90.0 },
+    { "team": 1, "position": [0.0, 0.2, -19.5], "yawDeg": 90.0 },
+    { "team": 1, "position": [-6.5, 0.2, -19.5], "yawDeg": 90.0 },
+    { "team": 1, "position": [6.5, 0.2, -19.5], "yawDeg": 90.0 }
+  ],
+  "patrolWaypoints": [
+    [0.0, 0.95, 0.0],
+    [0.0, 0.2, 11.0],
+    [0.0, 0.2, -11.0],
+    [-13.8, 2.35, 0.0],
+    [13.8, 2.35, 0.0],
+    [-8.5, 0.2, -3.5],
+    [8.5, 0.2, 3.5],
+    [-18.5, 0.2, 0.0],
+    [18.5, 0.2, 0.0]
+  ],
+  "objectives": [
+    { "id": "zone_a", "name": "Point A (South Atrium)", "position": [-7.2, 0.0, 12.0], "radius": 4.0 },
+    { "id": "zone_b", "name": "Point B (Botanical Terrarium)", "position": [0.0, 0.90, 0.0], "radius": 4.2 },
+    { "id": "zone_c", "name": "Point C (North Nursery)", "position": [7.2, 0.0, -12.0], "radius": 4.0 },
+    { "id": "zone_d", "name": "Point D (East Skywalk)", "position": [13.8, 2.25, 0.0], "radius": 3.8 }
+  ],
+  "customProps": [
+    { "propType": "planter_box", "position": [-4.5, 0.0, 12.5], "yawDeg": 0.0, "scale": 1.0, "halfExtents": [0.85, 0.42, 0.45], "surfaceType": 2 },
+    { "propType": "planter_box", "position": [4.5, 0.0, -12.5], "yawDeg": 180.0, "scale": 1.0, "halfExtents": [0.85, 0.42, 0.45], "surfaceType": 2 },
+    { "propType": "shrub_hedge", "position": [-10.5, 0.0, 10.2], "yawDeg": 30.0, "scale": 1.0, "halfExtents": [0.75, 0.65, 0.75], "surfaceType": 2 },
+    { "propType": "shrub_hedge", "position": [10.5, 0.0, -10.2], "yawDeg": -30.0, "scale": 1.0, "halfExtents": [0.75, 0.65, 0.75], "surfaceType": 2 },
+    { "propType": "propane_tank", "position": [-17.5, 0.0, -7.2], "yawDeg": 15.0, "scale": 1.0, "halfExtents": [0.34, 0.54, 0.34], "surfaceType": 1 },
+    { "propType": "fire_extinguisher", "position": [17.5, 0.0, 7.2], "yawDeg": -165.0, "scale": 1.0, "halfExtents": [0.24, 0.46, 0.24], "surfaceType": 1 }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "industrial_foundry",
+  "displayName": "Industrial Foundry",
+  "visualModel": "models/maps/industrial_foundry.glb",
+  "boundsMin": [
+    -23.0,
+    0.0,
+    -23.0
+  ],
+  "boundsMax": [
+    23.0,
+    5.5,
+    23.0
+  ],
+  "lighting": {
+    "sunDirection": [
+      -0.35,
+      0.8,
+      -0.45
+    ],
+    "sunColor": [
+      1.0,
+      0.86,
+      0.72
+    ],
+    "sunIntensity": 1.65,
+    "ambientColor": [0.20, 0.22, 0.27],
+    "envHdri": "textures/env/industrial_sunset_02_1k.hdr"
+  },
+  "navmesh": {
+    "cellSize": 0.25,
+    "cellHeight": 0.15,
+    "agentHeight": 1.8,
+    "agentRadius": 0.42,
+    "agentMaxClimb": 0.45,
+    "agentMaxSlopeDeg": 48.0
+  },
+  "spawnPoints": [
+    {
+      "team": 0,
+      "position": [
+        0.0,
+        0.2,
+        18.5
+      ],
+      "yawDeg": -90.0
+    },
+    {
+      "team": 0,
+      "position": [
+        -6.5,
+        0.2,
+        18.5
+      ],
+      "yawDeg": -90.0
+    },
+    {
+      "team": 0,
+      "position": [
+        6.5,
+        0.2,
+        18.5
+      ],
+      "yawDeg": -90.0
+    },
+    {
+      "team": 1,
+      "position": [
+        0.0,
+        0.2,
+        -18.5
+      ],
+      "yawDeg": 90.0
+    },
+    {
+      "team": 1,
+      "position": [
+        -6.5,
+        0.2,
+        -18.5
+      ],
+      "yawDeg": 90.0
+    },
+    {
+      "team": 1,
+      "position": [
+        6.5,
+        0.2,
+        -18.5
+      ],
+      "yawDeg": 90.0
+    }
+  ],
+  "patrolWaypoints": [
+    [
+      -7.5,
+      0.1,
+      0.0
+    ],
+    [
+      7.5,
+      0.1,
+      0.0
+    ],
+    [
+      0.0,
+      0.1,
+      8.5
+    ],
+    [
+      0.0,
+      0.1,
+      -8.5
+    ],
+    [
+      -17.0,
+      0.1,
+      0.0
+    ],
+    [
+      17.0,
+      0.1,
+      0.0
+    ]
+  ],
+  "objectives": [
+    {
+      "id": "zone_a",
+      "name": "Point A (Smelter South)",
+      "position": [
+        0.0,
+        0.0,
+        10.5
+      ],
+      "radius": 3.8
+    },
+    {
+      "id": "zone_b",
+      "name": "Point B (Catwalk West)",
+      "position": [
+        -7.5,
+        0.0,
+        0.0
+      ],
+      "radius": 3.8
+    },
+    {
+      "id": "zone_c",
+      "name": "Point C (Smelter North)",
+      "position": [
+        0.0,
+        0.0,
+        -10.5
+      ],
+      "radius": 3.8
+    }
+  ]
+}

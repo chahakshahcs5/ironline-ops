@@ -1,0 +1,103 @@
+{
+  "maps": [
+    {
+      "mapId": "arctic_outpost",
+      "cellSize": 0.25,
+      "probeStepMeters": 0.75,
+      "agentRadius": 0.42,
+      "agentMaxSlopeDeg": 48.0,
+      "blockedCells": 618,
+      "totalGridCells": 4096,
+      "walkableCells": 3478,
+      "walkablePercent": 84.9
+    },
+    {
+      "mapId": "bio_greenhouse",
+      "cellSize": 0.25,
+      "probeStepMeters": 0.75,
+      "agentRadius": 0.42,
+      "agentMaxSlopeDeg": 48.0,
+      "blockedCells": 727,
+      "totalGridCells": 3844,
+      "walkableCells": 3117,
+      "walkablePercent": 81.1
+    },
+    {
+      "mapId": "cargo_depot",
+      "cellSize": 0.25,
+      "probeStepMeters": 0.75,
+      "agentRadius": 0.42,
+      "agentMaxSlopeDeg": 48.0,
+      "blockedCells": 552,
+      "totalGridCells": 4096,
+      "walkableCells": 3544,
+      "walkablePercent": 86.5
+    },
+    {
+      "mapId": "desert_outpost",
+      "cellSize": 0.25,
+      "probeStepMeters": 0.75,
+      "agentRadius": 0.42,
+      "agentMaxSlopeDeg": 48.0,
+      "blockedCells": 546,
+      "totalGridCells": 4489,
+      "walkableCells": 3943,
+      "walkablePercent": 87.8
+    },
+    {
+      "mapId": "industrial_foundry",
+      "cellSize": 0.25,
+      "probeStepMeters": 0.75,
+      "agentRadius": 0.42,
+      "agentMaxSlopeDeg": 48.0,
+      "blockedCells": 629,
+      "totalGridCells": 3844,
+      "walkableCells": 3215,
+      "walkablePercent": 83.6
+    },
+    {
+      "mapId": "metro_bunker",
+      "cellSize": 0.25,
+      "probeStepMeters": 0.75,
+      "agentRadius": 0.42,
+      "agentMaxSlopeDeg": 48.0,
+      "blockedCells": 588,
+      "totalGridCells": 3658,
+      "walkableCells": 3070,
+      "walkablePercent": 83.9
+    },
+    {
+      "mapId": "skyline_helipad",
+      "cellSize": 0.25,
+      "probeStepMeters": 0.75,
+      "agentRadius": 0.42,
+      "agentMaxSlopeDeg": 48.0,
+      "blockedCells": 577,
+      "totalGridCells": 3844,
+      "walkableCells": 3267,
+      "walkablePercent": 85.0
+    },
+    {
+      "mapId": "training_compound",
+      "cellSize": 0.25,
+      "probeStepMeters": 0.75,
+      "agentRadius": 0.42,
+      "agentMaxSlopeDeg": 48.0,
+      "blockedCells": 438,
+      "totalGridCells": 2916,
+      "walkableCells": 2478,
+      "walkablePercent": 85.0
+    },
+    {
+      "mapId": "urban_courtyard",
+      "cellSize": 0.25,
+      "probeStepMeters": 0.75,
+      "agentRadius": 0.42,
+      "agentMaxSlopeDeg": 48.0,
+      "blockedCells": 648,
+      "totalGridCells": 3481,
+      "walkableCells": 2833,
+      "walkablePercent": 81.4
+    }
+  ]
+}

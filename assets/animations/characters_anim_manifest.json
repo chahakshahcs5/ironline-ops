@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "gltf2ozzToolDetected": false,
+  "gltf2ozzPath": "",
+  "runtimeEngine": "ozz-animation + gltf-procedural-ik-blend",
+  "operators": [
+    {
+      "operatorId": "vanguard",
+      "name": "Vanguard",
+      "modelPath": "models/characters/Soldier.glb",
+      "skinCount": 2,
+      "jointCount": 51,
+      "clipCount": 4,
+      "clips": [
+        {
+          "name": "Idle",
+          "channels": 156,
+          "durationSec": 1.9667
+        },
+        {
+          "name": "Run",
+          "channels": 156,
+          "durationSec": 0.7
+        },
+        {
+          "name": "TPose",
+          "channels": 156,
+          "durationSec": 0.0333
+        },
+        {
+          "name": "Walk",
+          "channels": 156,
+          "durationSec": 1.0333
+        }
+      ],
+      "ozzTargetDir": "animations/ozz/vanguard",
+      "ozzBakedOnDisk": false,
+      "stateMachineMappings": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sprint",
+        "Crouch",
+        "Prone",
+        "Jump",
+        "Reload",
+        "Death"
+      ]
+    },
+    {
+      "operatorId": "trooper",
+      "name": "Trooper",
+      "modelPath": "models/characters/Trooper.glb",
+      "skinCount": 1,
+      "jointCount": 43,
+      "clipCount": 17,
+      "clips": [
+        {
+          "name": "Death",
+          "channels": 84,
+          "durationSec": 0.7667
+        },
+        {
+          "name": "Duck",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "HitReact",
+          "channels": 84,
+          "durationSec": 0.4333
+        },
+        {
+          "name": "Idle",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Idle_Shoot",
+          "channels": 84,
+          "durationSec": 0.3667
+        },
+        {
+          "name": "Jump",
+          "channels": 84,
+          "durationSec": 0.3
+        },
+        {
+          "name": "Jump_Idle",
+          "channels": 84,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Jump_Land",
+          "channels": 84,
+          "durationSec": 0.4333
+        },
+        {
+          "name": "No",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Punch",
+          "channels": 84,
+          "durationSec": 0.8667
+        },
+        {
+          "name": "Run",
+          "channels": 82,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Run_Gun",
+          "channels": 84,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Run_Shoot",
+          "channels": 84,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Walk",
+          "channels": 80,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Walk_Shoot",
+          "channels": 80,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Wave",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Yes",
+          "channels": 84,
+          "durationSec": 1.6667
+        }
+      ],
+      "ozzTargetDir": "animations/ozz/trooper",
+      "ozzBakedOnDisk": false,
+      "stateMachineMappings": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sprint",
+        "Crouch",
+        "Prone",
+        "Jump",
+        "Reload",
+        "Death"
+      ]
+    },
+    {
+      "operatorId": "enforcer",
+      "name": "Enforcer",
+      "modelPath": "models/characters/Enforcer.glb",
+      "skinCount": 1,
+      "jointCount": 43,
+      "clipCount": 17,
+      "clips": [
+        {
+          "name": "Death",
+          "channels": 84,
+          "durationSec": 0.7667
+        },
+        {
+          "name": "Duck",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "HitReact",
+          "channels": 84,
+          "durationSec": 0.4333
+        },
+        {
+          "name": "Idle",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Idle_Shoot",
+          "channels": 84,
+          "durationSec": 0.3667
+        },
+        {
+          "name": "Jump",
+          "channels": 84,
+          "durationSec": 0.3
+        },
+        {
+          "name": "Jump_Idle",
+          "channels": 84,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Jump_Land",
+          "channels": 84,
+          "durationSec": 0.4333
+        },
+        {
+          "name": "No",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Punch",
+          "channels": 84,
+          "durationSec": 0.8667
+        },
+        {
+          "name": "Run",
+          "channels": 82,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Run_Gun",
+          "channels": 84,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Run_Shoot",
+          "channels": 84,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Walk",
+          "channels": 80,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Walk_Shoot",
+          "channels": 80,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Wave",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Yes",
+          "channels": 84,
+          "durationSec": 1.6667
+        }
+      ],
+      "ozzTargetDir": "animations/ozz/enforcer",
+      "ozzBakedOnDisk": false,
+      "stateMachineMappings": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sprint",
+        "Crouch",
+        "Prone",
+        "Jump",
+        "Reload",
+        "Death"
+      ]
+    },
+    {
+      "operatorId": "hazmat",
+      "name": "Hazmat",
+      "modelPath": "models/characters/Hazmat.glb",
+      "skinCount": 1,
+      "jointCount": 43,
+      "clipCount": 17,
+      "clips": [
+        {
+          "name": "Death",
+          "channels": 84,
+          "durationSec": 0.7667
+        },
+        {
+          "name": "Duck",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "HitReact",
+          "channels": 84,
+          "durationSec": 0.4333
+        },
+        {
+          "name": "Idle",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Idle_Shoot",
+          "channels": 84,
+          "durationSec": 0.3667
+        },
+        {
+          "name": "Jump",
+          "channels": 84,
+          "durationSec": 0.3
+        },
+        {
+          "name": "Jump_Idle",
+          "channels": 84,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Jump_Land",
+          "channels": 84,
+          "durationSec": 0.4333
+        },
+        {
+          "name": "No",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Punch",
+          "channels": 84,
+          "durationSec": 0.8667
+        },
+        {
+          "name": "Run",
+          "channels": 82,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Run_Gun",
+          "channels": 84,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Run_Shoot",
+          "channels": 84,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Walk",
+          "channels": 80,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Walk_Shoot",
+          "channels": 80,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Wave",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Yes",
+          "channels": 84,
+          "durationSec": 1.6667
+        }
+      ],
+      "ozzTargetDir": "animations/ozz/hazmat",
+      "ozzBakedOnDisk": false,
+      "stateMachineMappings": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sprint",
+        "Crouch",
+        "Prone",
+        "Jump",
+        "Reload",
+        "Death"
+      ]
+    },
+    {
+      "operatorId": "wraith",
+      "name": "Wraith",
+      "modelPath": "models/characters/Infiltrator.glb",
+      "skinCount": 1,
+      "jointCount": 43,
+      "clipCount": 17,
+      "clips": [
+        {
+          "name": "Death",
+          "channels": 84,
+          "durationSec": 0.7667
+        },
+        {
+          "name": "Duck",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "HitReact",
+          "channels": 84,
+          "durationSec": 0.4333
+        },
+        {
+          "name": "Idle",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Idle_Shoot",
+          "channels": 84,
+          "durationSec": 0.3667
+        },
+        {
+          "name": "Jump",
+          "channels": 84,
+          "durationSec": 0.3
+        },
+        {
+          "name": "Jump_Idle",
+          "channels": 84,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Jump_Land",
+          "channels": 84,
+          "durationSec": 0.4333
+        },
+        {
+          "name": "No",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Punch",
+          "channels": 84,
+          "durationSec": 0.8667
+        },
+        {
+          "name": "Run",
+          "channels": 82,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Run_Gun",
+          "channels": 84,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Run_Shoot",
+          "channels": 84,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Walk",
+          "channels": 80,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Walk_Shoot",
+          "channels": 80,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Wave",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Yes",
+          "channels": 84,
+          "durationSec": 1.6667
+        }
+      ],
+      "ozzTargetDir": "animations/ozz/wraith",
+      "ozzBakedOnDisk": false,
+      "stateMachineMappings": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sprint",
+        "Crouch",
+        "Prone",
+        "Jump",
+        "Reload",
+        "Death"
+      ]
+    },
+    {
+      "operatorId": "ronin",
+      "name": "Ronin",
+      "modelPath": "models/characters/CyberUnit.glb",
+      "skinCount": 1,
+      "jointCount": 43,
+      "clipCount": 17,
+      "clips": [
+        {
+          "name": "Death",
+          "channels": 84,
+          "durationSec": 0.7667
+        },
+        {
+          "name": "Duck",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "HitReact",
+          "channels": 84,
+          "durationSec": 0.4333
+        },
+        {
+          "name": "Idle",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Idle_Shoot",
+          "channels": 84,
+          "durationSec": 0.3667
+        },
+        {
+          "name": "Jump",
+          "channels": 84,
+          "durationSec": 0.3
+        },
+        {
+          "name": "Jump_Idle",
+          "channels": 84,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Jump_Land",
+          "channels": 84,
+          "durationSec": 0.4333
+        },
+        {
+          "name": "No",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Punch",
+          "channels": 84,
+          "durationSec": 0.8667
+        },
+        {
+          "name": "Run",
+          "channels": 82,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Run_Gun",
+          "channels": 84,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Run_Shoot",
+          "channels": 84,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Walk",
+          "channels": 80,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Walk_Shoot",
+          "channels": 80,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Wave",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Yes",
+          "channels": 84,
+          "durationSec": 1.6667
+        }
+      ],
+      "ozzTargetDir": "animations/ozz/ronin",
+      "ozzBakedOnDisk": false,
+      "stateMachineMappings": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sprint",
+        "Crouch",
+        "Prone",
+        "Jump",
+        "Reload",
+        "Death"
+      ]
+    },
+    {
+      "operatorId": "striker",
+      "name": "Striker",
+      "modelPath": "models/characters/Striker.glb",
+      "skinCount": 1,
+      "jointCount": 43,
+      "clipCount": 17,
+      "clips": [
+        {
+          "name": "Death",
+          "channels": 84,
+          "durationSec": 0.7667
+        },
+        {
+          "name": "Duck",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "HitReact",
+          "channels": 84,
+          "durationSec": 0.4333
+        },
+        {
+          "name": "Idle",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Idle_Shoot",
+          "channels": 84,
+          "durationSec": 0.3667
+        },
+        {
+          "name": "Jump",
+          "channels": 84,
+          "durationSec": 0.3
+        },
+        {
+          "name": "Jump_Idle",
+          "channels": 84,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Jump_Land",
+          "channels": 84,
+          "durationSec": 0.4333
+        },
+        {
+          "name": "No",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Punch",
+          "channels": 84,
+          "durationSec": 0.8667
+        },
+        {
+          "name": "Run",
+          "channels": 82,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Run_Gun",
+          "channels": 84,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Run_Shoot",
+          "channels": 84,
+          "durationSec": 0.7333
+        },
+        {
+          "name": "Walk",
+          "channels": 80,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Walk_Shoot",
+          "channels": 80,
+          "durationSec": 1.0
+        },
+        {
+          "name": "Wave",
+          "channels": 84,
+          "durationSec": 1.6667
+        },
+        {
+          "name": "Yes",
+          "channels": 84,
+          "durationSec": 1.6667
+        }
+      ],
+      "ozzTargetDir": "animations/ozz/striker",
+      "ozzBakedOnDisk": false,
+      "stateMachineMappings": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sprint",
+        "Crouch",
+        "Prone",
+        "Jump",
+        "Reload",
+        "Death"
+      ]
+    }
+  ]
+}

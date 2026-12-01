@@ -1,0 +1,55 @@
+{
+  "id": "metro_bunker",
+  "displayName": "Metro Transit Bunker",
+  "visualModel": "models/maps/metro_bunker.glb",
+  "boundsMin": [-22.0, -0.5, -23.0],
+  "boundsMax": [22.0, 5.6, 23.0],
+  "lighting": {
+    "sunDirection": [0.22, 0.92, 0.32],
+    "sunColor": [0.84, 0.92, 1.0],
+    "sunIntensity": 1.35,
+    "ambientColor": [0.22, 0.27, 0.34],
+    "envHdri": "textures/env/concrete_tunnel_02_1k.hdr"
+  },
+  "navmesh": {
+    "cellSize": 0.25,
+    "cellHeight": 0.15,
+    "agentHeight": 1.8,
+    "agentRadius": 0.42,
+    "agentMaxClimb": 0.45,
+    "agentMaxSlopeDeg": 48.0
+  },
+  "spawnPoints": [
+    { "team": 0, "position": [0.0, 0.25, 19.0], "yawDeg": -90.0 },
+    { "team": 0, "position": [-6.5, 0.4, 18.5], "yawDeg": -90.0 },
+    { "team": 0, "position": [6.5, 0.4, 18.5], "yawDeg": -90.0 },
+    { "team": 1, "position": [0.0, 0.25, -19.0], "yawDeg": 90.0 },
+    { "team": 1, "position": [-6.5, 0.4, -18.5], "yawDeg": 90.0 },
+    { "team": 1, "position": [6.5, 0.4, -18.5], "yawDeg": 90.0 }
+  ],
+  "patrolWaypoints": [
+    [0.0, 2.55, 0.0],
+    [0.0, 0.25, 11.5],
+    [0.0, 0.25, -11.5],
+    [-11.5, 0.4, 0.0],
+    [11.5, 0.4, 0.0],
+    [-12.5, 0.4, 11.0],
+    [12.5, 0.4, -11.0],
+    [-16.5, 0.4, -2.5],
+    [16.5, 0.4, 2.5]
+  ],
+  "objectives": [
+    { "id": "zone_a", "name": "Point A (South Concourse)", "position": [-8.5, 0.3, 11.5], "radius": 4.0 },
+    { "id": "zone_b", "name": "Point B (Mezzanine Bridge)", "position": [0.0, 2.45, 0.0], "radius": 4.0 },
+    { "id": "zone_c", "name": "Point C (North Concourse)", "position": [8.5, 0.3, -11.5], "radius": 4.0 },
+    { "id": "zone_d", "name": "Point D (Trackside Crossing)", "position": [0.0, 0.2, 0.0], "radius": 3.8 }
+  ],
+  "customProps": [
+    { "propType": "fire_extinguisher", "position": [-10.0, 0.28, 3.6], "yawDeg": 45.0, "scale": 1.0, "halfExtents": [0.24, 0.46, 0.24], "surfaceType": 1 },
+    { "propType": "fire_extinguisher", "position": [10.0, 0.28, -3.6], "yawDeg": -135.0, "scale": 1.0, "halfExtents": [0.24, 0.46, 0.24], "surfaceType": 1 },
+    { "propType": "generator", "position": [-17.0, 0.28, -12.5], "yawDeg": 20.0, "scale": 1.0, "halfExtents": [0.68, 0.65, 0.52], "surfaceType": 1 },
+    { "propType": "security_camera", "position": [-9.5, 2.6, 6.2], "yawDeg": -45.0, "scale": 1.0, "halfExtents": [0.24, 0.24, 0.30], "surfaceType": 1 },
+    { "propType": "metal_rack", "position": [-18.2, 0.28, 0.0], "yawDeg": 90.0, "scale": 1.0, "halfExtents": [0.45, 1.05, 1.05], "surfaceType": 1 },
+    { "propType": "hand_truck", "position": [16.5, 0.28, 6.8], "yawDeg": -60.0, "scale": 1.0, "halfExtents": [0.35, 0.65, 0.42], "surfaceType": 1 }
+  ]
+}

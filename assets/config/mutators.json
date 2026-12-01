@@ -1,0 +1,40 @@
+{
+  "playlists": [
+    {
+      "id": "standard",
+      "name": "Standard Tactical",
+      "description": "Default ruleset with balanced gravity, full weapon loadout, and tactical economy.",
+      "flags": [],
+      "gravityScale": 1.0,
+      "damageScale": 1.0,
+      "speedScale": 1.0
+    },
+    {
+      "id": "moon_arena",
+      "name": "Lunar Shotguns",
+      "description": "Low-gravity arena combat where everyone deploys with close-quarters shotguns.",
+      "flags": ["low_gravity", "all_shotguns"],
+      "gravityScale": 0.48,
+      "damageScale": 1.15,
+      "speedScale": 1.12
+    },
+    {
+      "id": "instagib_heads",
+      "name": "One-Tap Precision",
+      "description": "Headshots only with infinite magazines and lethal one-hit eliminations.",
+      "flags": ["one_hit_kill", "headshots_only", "infinite_ammo"],
+      "gravityScale": 1.0,
+      "damageScale": 5.0,
+      "speedScale": 1.05
+    },
+    {
+      "id": "hyper_blitz",
+      "name": "Hyper Velocity",
+      "description": "High-speed movement, reduced gravity, and bottomless magazines.",
+      "flags": ["low_gravity", "hyper_speed", "infinite_ammo"],
+      "gravityScale": 0.62,
+      "damageScale": 1.20,
+      "speedScale": 1.38
+    }
+  ]
+}
