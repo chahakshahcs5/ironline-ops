@@ -100,12 +100,18 @@ TEST_CASE("Map tooling outputs and ozz animation manifest exist cleanly in VFS",
     engine::core::Log::Init();
     engine::core::Vfs::Init();
 
+    std::string arenasTxt;
+    REQUIRE(engine::core::Vfs::ReadText("config/arenas.json", arenasTxt));
+    const auto arenasJson = nlohmann::json::parse(arenasTxt);
+    REQUIRE(arenasJson["arenas"].size() >= 9u);
+
     std::string rectsTxt;
     REQUIRE(engine::core::Vfs::ReadText("config/minimap_rects.json", rectsTxt));
     const auto rectsJson = nlohmann::json::parse(rectsTxt);
     for (const char* mapId : {
         "training_compound", "urban_courtyard", "cargo_depot",
-        "industrial_foundry", "desert_outpost", "arctic_outpost"
+        "industrial_foundry", "desert_outpost", "arctic_outpost",
+        "metro_bunker", "skyline_helipad", "bio_greenhouse"
     }) {
         REQUIRE(rectsJson.contains(mapId));
         REQUIRE(rectsJson[mapId]["rectCount"].get<int>() > 0);
@@ -114,7 +120,8 @@ TEST_CASE("Map tooling outputs and ozz animation manifest exist cleanly in VFS",
     std::string navTxt;
     REQUIRE(engine::core::Vfs::ReadText("config/navmesh_preview.json", navTxt));
     const auto navJson = nlohmann::json::parse(navTxt);
-    REQUIRE(navJson["maps"].size() == 6u);
+    REQUIRE(navJson["maps"].size() >= 9u);
+    REQUIRE(navJson["maps"].size() == arenasJson["arenas"].size());
     for (const auto& entry : navJson["maps"]) {
         REQUIRE(entry["walkablePercent"].get<double>() > 35.0);
     }
