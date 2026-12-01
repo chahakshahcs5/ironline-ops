@@ -135,6 +135,7 @@ try {
         New-Item -ItemType Directory -Force -Path $stageAssets | Out-Null
         robocopy (Join-Path $repoRoot "assets") $stageAssets /E /XD "compiled\essl" | Out-Null
         if ($LASTEXITCODE -ge 8) { throw "robocopy assets failed with exit code $LASTEXITCODE." }
+        $global:LASTEXITCODE = 0
 
         foreach ($docFile in @("LICENSE", "THIRD_PARTY_NOTICES.md", "README.md")) {
             $srcDoc = Join-Path $repoRoot $docFile

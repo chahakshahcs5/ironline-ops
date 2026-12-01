@@ -138,7 +138,7 @@ jobs:
             libx11-dev libxext-dev libxft-dev libxrandr-dev libxinerama-dev libxcursor-dev \
             libxi-dev libxfixes-dev libxss-dev libxtst-dev libwayland-dev libxkbcommon-dev \
             libgl1-mesa-dev libglu1-mesa-dev libegl1-mesa-dev libasound2-dev libpulse-dev \
-            libudev-dev libdbus-1-dev libibus-1.0-dev
+            libudev-dev libdbus-1-dev
       - uses: lukka/run-vcpkg@v11
         with:
           runVcpkgInstall: false
