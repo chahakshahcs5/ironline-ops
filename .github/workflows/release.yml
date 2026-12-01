@@ -1,0 +1,253 @@
+name: Ironline Ops Release Pipeline
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version tag (e.g. 0.1.0, defaults to tag without v prefix)'
+        required: false
+        default: '0.1.0'
+      prerelease:
+        description: 'Mark GitHub Release as pre-release'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  prepare-version:
+    name: Resolve Release Version & Validate Assets
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      tag: ${{ steps.ver.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: ver
+        run: |
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            TAG="${{ github.ref_name }}"
+            VER="${TAG#v}"
+          else
+            VER="${{ github.event.inputs.version || '0.1.0' }}"
+            TAG="v${VER#v}"
+            VER="${TAG#v}"
+          fi
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+      - name: Validate Maps, GLBs, Audio & Icons
+        run: |
+          python -m pip install --quiet pillow numpy
+          python tools/map_tools/validate_maps.py
+          python tools/asset_pipeline/generate_app_icon.py
+
+  release-backend:
+    name: Backend Test & Package
+    needs: prepare-version
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: fps
+          POSTGRES_PASSWORD: fps_dev_password
+          POSTGRES_DB: fps_game
+        ports: [ '5432:5432' ]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 5
+      valkey:
+        image: valkey/valkey:7.2-alpine
+        ports: [ '6379:6379' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test & Package Backend
+        env:
+          DATABASE_URL: postgres://fps:fps_dev_password@127.0.0.1:5432/fps_game
+          REDIS_URL: redis://127.0.0.1:6379
+        run: |
+          chmod +x tools/build_backend.sh
+          ./tools/build_backend.sh --run-tests --package --version "${{ needs.prepare-version.outputs.version }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rel-backend
+          path: |
+            dist/ironline-ops-*-backend-nestjs.tar.gz
+            dist/ironline-ops-*-backend-nestjs.tar.gz.sha256
+
+  release-windows:
+    name: Windows x64 Release Build & Sign
+    needs: prepare-version
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: lukka/run-vcpkg@v11
+        with:
+          runVcpkgInstall: false
+      - name: Build, Test, Sign & Package Windows x64
+        shell: pwsh
+        env:
+          WINDOWS_CERT_PFX_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          WINDOWS_CERT_PFX_PASSWORD: ${{ secrets.WINDOWS_CERT_PFX_PASSWORD }}
+        run: |
+          $pfxArgs = @{}
+          if ($env:WINDOWS_CERT_PFX_BASE64) {
+            $pfxPath = Join-Path $env:RUNNER_TEMP "windows-release.pfx"
+            [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:WINDOWS_CERT_PFX_BASE64))
+            $pfxArgs["CertPfxPath"] = $pfxPath
+            $pfxArgs["CertPassword"] = $env:WINDOWS_CERT_PFX_PASSWORD
+          }
+          ./tools/build_win.ps1 -Preset windows-x64-release -RunTests -SmokeTest -Package -Version "${{ needs.prepare-version.outputs.version }}" @pfxArgs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rel-windows
+          path: |
+            dist/ironline-ops-*-windows-x64.zip
+            dist/ironline-ops-*-windows-x64.zip.sha256
+
+  release-linux:
+    name: Linux x64 Client & Dedicated Server Release
+    needs: prepare-version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Install Linux Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build pkg-config \
+            libx11-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev \
+            libxi-dev libxfixes-dev libxss-dev libwayland-dev libxkbcommon-dev \
+            libgl1-mesa-dev libglu1-mesa-dev libasound2-dev libpulse-dev \
+            libudev-dev libdbus-1-dev
+      - uses: lukka/run-vcpkg@v11
+        with:
+          runVcpkgInstall: false
+      - name: Build, Test & Package Linux Client + Dedicated Server
+        run: |
+          chmod +x tools/build_linux.sh
+          ./tools/build_linux.sh --preset linux-x64-release --run-tests --smoke-test --package --version "${{ needs.prepare-version.outputs.version }}"
+          ./tools/build_linux.sh --preset linux-server-release --smoke-test --package --version "${{ needs.prepare-version.outputs.version }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rel-linux
+          path: |
+            dist/ironline-ops-*-linux-*.tar.gz
+            dist/ironline-ops-*-linux-*.tar.gz.sha256
+
+  release-web:
+    name: WebAssembly Release Bundle
+    needs: prepare-version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '3.1.64'
+      - uses: lukka/run-vcpkg@v11
+        with:
+          runVcpkgInstall: false
+      - name: Build, Validate & Package WebAssembly
+        run: |
+          chmod +x tools/build_web.sh
+          ./tools/build_web.sh --package --version "${{ needs.prepare-version.outputs.version }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rel-web
+          path: |
+            dist/ironline-ops-*-web-wasm.zip
+            dist/ironline-ops-*-web-wasm.zip.sha256
+
+  release-android:
+    name: Android arm64-v8a Release & Signing
+    needs: prepare-version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android Build Dependencies, SDK 34 & NDK 26.3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build pkg-config curl zip unzip
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "ndk;26.3.11579264" "platforms;android-34" "build-tools;34.0.0"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264" >> "$GITHUB_ENV"
+      - uses: lukka/run-vcpkg@v11
+        with:
+          runVcpkgInstall: false
+      - name: Build & Sign Android APK + AAB
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x tools/build_android.sh
+          if [[ -n "${ANDROID_KEYSTORE_BASE64:-}" ]]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release.keystore"
+            ./tools/build_android.sh --format both --package --version "${{ needs.prepare-version.outputs.version }}"
+          else
+            ./tools/build_android.sh --format both --debug-sign --package --version "${{ needs.prepare-version.outputs.version }}"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rel-android
+          path: |
+            dist/android/*.apk
+            dist/android/*.aab
+            dist/android/*.sha256
+
+  publish-release:
+    name: Publish Signed Multi-Platform GitHub Release
+    needs: [ prepare-version, release-backend, release-windows, release-linux, release-web, release-android ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+      - name: Generate Unified SHA256SUMS.txt
+        run: |
+          cd release-artifacts
+          rm -f *.sha256
+          sha256sum * | tee SHA256SUMS.txt
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare-version.outputs.tag }}
+          name: Ironline Ops ${{ needs.prepare-version.outputs.tag }}
+          prerelease: ${{ github.event.inputs.prerelease == 'true' }}
+          generate_release_notes: true
+          files: |
+            release-artifacts/*

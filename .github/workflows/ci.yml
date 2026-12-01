@@ -1,0 +1,220 @@
+name: Ironline Ops CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  asset-and-map-validation:
+    name: Assets, Maps & Script Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Maps, Configs, GLBs, Audio & Scripts
+        run: |
+          python -m pip install --quiet pillow numpy
+          python tools/map_tools/validate_maps.py
+          python tools/map_tools/generate_minimap_rects.py
+          python tools/map_tools/bake_navmesh_preview.py
+          python tools/asset_pipeline/bake_ozz_animations.py
+          python tools/asset_pipeline/generate_app_icon.py
+          bash -n tools/*.sh
+          python -c "import pathlib; bad=[str(p) for p in pathlib.Path('tools').glob('*.sh') if b'\r\n' in p.read_bytes()]; assert not bad, f'CRLF in shell scripts: {bad}'"
+
+  backend-nestjs:
+    name: Backend API (Build + Unit & Soak Tests)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: fps
+          POSTGRES_PASSWORD: fps_dev_password
+          POSTGRES_DB: fps_game
+        ports: [ '5432:5432' ]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 5
+      valkey:
+        image: valkey/valkey:7.2-alpine
+        ports: [ '6379:6379' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build, Test & Package Backend
+        env:
+          DATABASE_URL: postgres://fps:fps_dev_password@127.0.0.1:5432/fps_game
+          REDIS_URL: redis://127.0.0.1:6379
+        run: |
+          chmod +x tools/build_backend.sh
+          ./tools/build_backend.sh --run-tests --package --version "ci-${{ github.run_number }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ironline-ops-backend
+          path: |
+            dist/ironline-ops-*.zip
+            dist/ironline-ops-*.tar.gz
+            dist/*.sha256
+          if-no-files-found: error
+
+  windows-x64:
+    name: Windows x64 (Build + CTest + Smoke + Sign)
+    needs: asset-and-map-validation
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          runVcpkgInstall: false
+      - name: Build, Test, Smoke Check & Package Windows
+        shell: pwsh
+        env:
+          WINDOWS_CERT_PFX_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          WINDOWS_CERT_PFX_PASSWORD: ${{ secrets.WINDOWS_CERT_PFX_PASSWORD }}
+        run: |
+          $pfxArgs = @{}
+          if ($env:WINDOWS_CERT_PFX_BASE64) {
+            $pfxPath = Join-Path $env:RUNNER_TEMP "windows-release.pfx"
+            [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:WINDOWS_CERT_PFX_BASE64))
+            $pfxArgs["CertPfxPath"] = $pfxPath
+            $pfxArgs["CertPassword"] = $env:WINDOWS_CERT_PFX_PASSWORD
+          }
+          ./tools/build_win.ps1 -Preset windows-x64-release -RunTests -SmokeTest -Package -Version "ci-${{ github.run_number }}" @pfxArgs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ironline-ops-windows-x64
+          path: |
+            dist/ironline-ops-*-windows-x64.zip
+            dist/ironline-ops-*-windows-x64.zip.sha256
+          if-no-files-found: error
+
+  linux-x64:
+    name: Linux x64 (Client + Server + CTest)
+    needs: asset-and-map-validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Install Linux System Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build pkg-config \
+            libx11-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev \
+            libxi-dev libxfixes-dev libxss-dev libwayland-dev libxkbcommon-dev \
+            libgl1-mesa-dev libglu1-mesa-dev libasound2-dev libpulse-dev \
+            libudev-dev libdbus-1-dev
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          runVcpkgInstall: false
+      - name: Build, Test & Package Linux x64
+        run: |
+          chmod +x tools/build_linux.sh
+          ./tools/build_linux.sh --preset linux-x64-release --run-tests --smoke-test --package --version "ci-${{ github.run_number }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ironline-ops-linux-x64
+          path: |
+            dist/ironline-ops-*-linux-x64.tar.gz
+            dist/ironline-ops-*-linux-x64.tar.gz.sha256
+          if-no-files-found: error
+
+  web-wasm:
+    name: WebAssembly (Emscripten 3.1.64 + Validate)
+    needs: asset-and-map-validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '3.1.64'
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          runVcpkgInstall: false
+      - name: Build, Validate & Package WebAssembly Client
+        run: |
+          chmod +x tools/build_web.sh
+          ./tools/build_web.sh --package --version "ci-${{ github.run_number }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ironline-ops-web-wasm
+          path: |
+            dist/ironline-ops-*-web-wasm.zip
+            dist/ironline-ops-*-web-wasm.zip.sha256
+            dist/web/
+          if-no-files-found: error
+
+  android-arm64:
+    name: Android arm64-v8a (APK + AAB + Sign)
+    needs: asset-and-map-validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android Build Dependencies, SDK 34 & NDK 26.3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build pkg-config curl zip unzip
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "ndk;26.3.11579264" "platforms;android-34" "build-tools;34.0.0"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264" >> "$GITHUB_ENV"
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          runVcpkgInstall: false
+      - name: Build, Sign & Verify Android APK + AAB
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x tools/build_android.sh
+          if [[ -n "${ANDROID_KEYSTORE_BASE64:-}" ]]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release.keystore"
+            ./tools/build_android.sh --format both --package --version "ci-${{ github.run_number }}"
+          else
+            ./tools/build_android.sh --format both --debug-sign --package --version "ci-${{ github.run_number }}"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ironline-ops-android-arm64
+          path: |
+            dist/android/*.apk
+            dist/android/*.aab
+            dist/android/*.sha256
+          if-no-files-found: error
