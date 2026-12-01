@@ -1,0 +1,6 @@
+add_subdirectory(player)
+add_subdirectory(weapons)
+add_subdirectory(combat)
+add_subdirectory(ai)
+add_subdirectory(game_modes)
+add_subdirectory(progression)
