@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fps
+      POSTGRES_PASSWORD: fps_dev_password
+      POSTGRES_DB: fps_game
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    ports:
+      - "6379:6379"
+
+  backend-api:
+    image: node:24-alpine
+    working_dir: /app
+    volumes:
+      - ../../game/backend:/app
+    command: sh -c "npm ci && npm run build && npm start"
+    environment:
+      PORT: "3000"
+      DATABASE_URL: postgres://fps:fps_dev_password@postgres:5432/fps_game
+      REDIS_URL: redis://valkey:6379
+      JWT_SECRET: dev-jwt-secret-change-in-prod
+      DEDICATED_SERVER_SECRET: dev-server-secret
+      GAME_SERVER_HOST: 127.0.0.1
+      GAME_SERVER_PORT: "7777"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - valkey
