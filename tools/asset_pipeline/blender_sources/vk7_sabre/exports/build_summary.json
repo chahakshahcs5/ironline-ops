@@ -1,0 +1,26 @@
+{
+  "asset_id": "vk7_sabre",
+  "engine_profile": "gltf_standard",
+  "variants": {
+    "blackout": [
+      "tools/asset_pipeline/blender_sources/vk7_sabre/exports/blackout/vk7_sabre_blackout.blend",
+      "assets/models/weapons/vk7_sabre/vk7_sabre_blackout.glb",
+      "tools/asset_pipeline/blender_sources/vk7_sabre/exports/blackout/vk7_sabre_blackout.fbx",
+      "tools/asset_pipeline/blender_sources/vk7_sabre/exports/blackout/images/front.png",
+      "tools/asset_pipeline/blender_sources/vk7_sabre/exports/blackout/images/hero.png"
+    ],
+    "field_tan": [
+      "tools/asset_pipeline/blender_sources/vk7_sabre/exports/field_tan/vk7_sabre_field_tan.blend",
+      "assets/models/weapons/vk7_sabre/vk7_sabre_field_tan.glb",
+      "tools/asset_pipeline/blender_sources/vk7_sabre/exports/field_tan/vk7_sabre_field_tan.fbx",
+      "tools/asset_pipeline/blender_sources/vk7_sabre/exports/field_tan/images/front.png",
+      "tools/asset_pipeline/blender_sources/vk7_sabre/exports/field_tan/images/hero.png"
+    ]
+  },
+  "stage_status": {
+    "export": "ran"
+  },
+  "stage_timings_sec": {
+    "export": 163.586
+  }
+}

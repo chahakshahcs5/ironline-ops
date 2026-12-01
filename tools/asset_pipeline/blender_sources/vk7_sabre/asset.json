@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "vk7_sabre",
+  "display_name": "VK-7 SABRE Carbine",
+  "asset_type": "weapon_animated",
+  "scale_meters": 1.116,
+  "pipeline": {
+    "enabled": {
+      "sculpt": true,
+      "retopo_uv": true,
+      "rig": true,
+      "skin": true,
+      "bake": true,
+      "texture": true,
+      "animate": true,
+      "qa": true,
+      "export": true
+    },
+    "hooks": {
+      "export": "hooks/export_studio.py"
+    }
+  },
+  "parts": [
+    {
+      "name": "upper_receiver",
+      "collection": "VK7_Core",
+      "mesh_script": "parts/upper_receiver.py",
+      "mesh_entry": "build"
+    },
+    {
+      "name": "lower_receiver",
+      "collection": "VK7_Core",
+      "mesh_script": "parts/lower_receiver.py",
+      "mesh_entry": "build"
+    },
+    {
+      "name": "handguard_barrel",
+      "collection": "VK7_FrontEnd",
+      "mesh_script": "parts/handguard_barrel.py",
+      "mesh_entry": "build"
+    },
+    {
+      "name": "pistol_grip",
+      "collection": "VK7_Furniture",
+      "mesh_script": "parts/pistol_grip.py",
+      "mesh_entry": "build"
+    },
+    {
+      "name": "stock",
+      "collection": "VK7_Furniture",
+      "mesh_script": "parts/stock.py",
+      "mesh_entry": "build"
+    },
+    {
+      "name": "magazine",
+      "collection": "VK7_Moving",
+      "mesh_script": "parts/magazine.py",
+      "mesh_entry": "build"
+    },
+    {
+      "name": "optic",
+      "collection": "VK7_Optics",
+      "mesh_script": "parts/optic.py",
+      "mesh_entry": "build"
+    },
+    {
+      "name": "bolt_carrier",
+      "collection": "VK7_Moving",
+      "mesh_script": "parts/bolt_carrier.py",
+      "mesh_entry": "build"
+    },
+    {
+      "name": "trigger_selector",
+      "collection": "VK7_Moving",
+      "mesh_script": "parts/trigger_selector.py",
+      "mesh_entry": "build"
+    },
+    {
+      "name": "accessories",
+      "collection": "VK7_FrontEnd",
+      "mesh_script": "parts/accessories.py",
+      "mesh_entry": "build"
+    }
+  ],
+  "retopo": {
+    "enabled": true,
+    "target_ratio": 1.0,
+    "uv_mode": "keep",
+    "lods": [],
+    "collision_mesh": false
+  },
+  "rig": {
+    "enabled": true,
+    "armature_name": "VK7_Rig",
+    "script": "rigs/vk7_rig.py",
+    "entry": "build_rig",
+    "sockets": [
+      { "name": "muzzle_socket", "origin": [-0.676, 0.0, 0.246], "forward": [-1.0, 0.0, 0.0], "parent": "weapon_body", "length": 0.08 },
+      { "name": "ejection_socket", "origin": [0.095, 0.028, 0.247], "forward": [0.0, 1.0, 0.0], "parent": "weapon_body", "length": 0.06 },
+      { "name": "optic_socket", "origin": [0.068, 0.0, 0.352], "forward": [-1.0, 0.0, 0.0], "parent": "weapon_body", "length": 0.06 },
+      { "name": "magazine_socket", "origin": [-0.020, 0.0, 0.200], "forward": [0.0, 0.0, -1.0], "parent": "mag_release", "length": 0.08 },
+      { "name": "grip_socket", "origin": [0.190, 0.0, 0.110], "forward": [-1.0, 0.0, 0.0], "parent": "weapon_body", "length": 0.06 },
+      { "name": "support_socket", "origin": [-0.205, 0.0, 0.140], "forward": [-1.0, 0.0, 0.0], "parent": "weapon_body", "length": 0.06 },
+      { "name": "sling_socket", "origin": [0.352, -0.034, 0.235], "forward": [0.0, -1.0, 0.0], "parent": "stock_slide", "length": 0.05 }
+    ]
+  },
+  "skin": {
+    "enabled": true,
+    "max_influences": 4,
+    "normalize": true,
+    "rules": [
+      { "object": "VK7_Upper", "mode": "rigid", "bone": "weapon_body" },
+      { "object": "VK7_Lower", "mode": "rigid", "bone": "weapon_body" },
+      { "object": "VK7_Handguard", "mode": "rigid", "bone": "weapon_body" },
+      { "object": "VK7_Barrel", "mode": "rigid", "bone": "weapon_body" },
+      { "object": "VK7_Suppressor", "mode": "rigid", "bone": "weapon_body" },
+      { "object": "VK7_Grip", "mode": "rigid", "bone": "weapon_body" },
+      { "object": "VK7_Light", "mode": "rigid", "bone": "weapon_body" },
+      { "object": "VK7_Laser", "mode": "rigid", "bone": "weapon_body" },
+      { "object": "VK7_Foregrip", "mode": "rigid", "bone": "weapon_body" },
+      { "object": "VK7_Optic", "mode": "rigid", "bone": "weapon_body" },
+      { "object": "VK7_MagnifierMount", "mode": "rigid", "bone": "weapon_body" },
+      { "object": "VK7_Magnifier", "mode": "rigid", "bone": "magnifier_flip" },
+      { "object": "VK7_Stock", "mode": "rigid", "bone": "stock_slide" },
+      { "object": "VK7_Mag", "mode": "rigid", "bone": "mag_release" },
+      { "object": "VK7_Bolt", "mode": "rigid", "bone": "bolt_slide" },
+      { "object": "VK7_ChargingHandle", "mode": "rigid", "bone": "charge_handle" },
+      { "object": "VK7_Trigger", "mode": "rigid", "bone": "trigger_pull" },
+      { "object": "VK7_Selector", "mode": "rigid", "bone": "safety_selector" }
+    ]
+  },
+  "bake": {
+    "enabled": true,
+    "mode": "fast_attribute",
+    "samples": 12,
+    "ao_distance": 0.15
+  },
+  "textures": {
+    "enabled": true,
+    "resolution": 1024,
+    "script": "textures/build_textures.py",
+    "entry": "generate_variant_maps",
+    "material_bindings": []
+  },
+  "variants": {
+    "blackout": {
+      "label": "Blackout",
+      "palette": {
+        "aluminum":   { "rgb": [0.050, 0.053, 0.060], "roughness": 0.36, "metallic": 0.82 },
+        "accent":     { "rgb": [0.062, 0.061, 0.060], "roughness": 0.43, "metallic": 0.65 },
+        "steel":      { "rgb": [0.170, 0.180, 0.200], "roughness": 0.30, "metallic": 0.95 },
+        "polymer":    { "rgb": [0.034, 0.036, 0.041], "roughness": 0.63, "metallic": 0.02 },
+        "rubber":     { "rgb": [0.014, 0.014, 0.016], "roughness": 0.86, "metallic": 0.0 },
+        "optic":      { "rgb": [0.026, 0.029, 0.034], "roughness": 0.42, "metallic": 0.72 },
+        "suppressor": { "rgb": [0.040, 0.043, 0.048], "roughness": 0.55, "metallic": 0.55 },
+        "brass":      { "rgb": [0.550, 0.335, 0.100], "roughness": 0.34, "metallic": 0.90 },
+        "glass":      { "rgb": [0.022, 0.052, 0.070], "roughness": 0.045, "metallic": 0.18 },
+        "reticle":    { "rgb": [0.010, 0.010, 0.012], "glow_rgb": [1.0, 0.075, 0.025] },
+        "light":      { "rgb": [0.050, 0.060, 0.080], "glow_rgb": [0.72, 0.86, 1.0] }
+      }
+    },
+    "field_tan": {
+      "label": "Field Tan",
+      "palette": {
+        "aluminum":   { "rgb": [0.080, 0.076, 0.068], "roughness": 0.39, "metallic": 0.76 },
+        "accent":     { "rgb": [0.415, 0.310, 0.190], "roughness": 0.56, "metallic": 0.18 },
+        "steel":      { "rgb": [0.180, 0.185, 0.195], "roughness": 0.30, "metallic": 0.93 },
+        "polymer":    { "rgb": [0.290, 0.235, 0.155], "roughness": 0.68, "metallic": 0.02 },
+        "rubber":     { "rgb": [0.090, 0.078, 0.060], "roughness": 0.88, "metallic": 0.0 },
+        "optic":      { "rgb": [0.070, 0.065, 0.058], "roughness": 0.44, "metallic": 0.68 },
+        "suppressor": { "rgb": [0.230, 0.195, 0.140], "roughness": 0.60, "metallic": 0.35 },
+        "brass":      { "rgb": [0.550, 0.335, 0.100], "roughness": 0.34, "metallic": 0.90 },
+        "glass":      { "rgb": [0.030, 0.055, 0.055], "roughness": 0.045, "metallic": 0.18 },
+        "reticle":    { "rgb": [0.010, 0.014, 0.012], "glow_rgb": [0.12, 0.94, 0.78] },
+        "light":      { "rgb": [0.080, 0.070, 0.055], "glow_rgb": [1.0, 0.90, 0.72] }
+      }
+    }
+  },
+  "animations": {
+    "enabled": true,
+    "fps": 24,
+    "clips": [
+      {
+        "name": "VK7_Inspect",
+        "script": "animations/inspect_functions.py",
+        "entry": "build_action",
+        "start": 1,
+        "end": 96,
+        "step": 2,
+        "gif_fps": 12,
+        "hero_frame": 44
+      },
+      {
+        "name": "VK7_Fire_Reload",
+        "script": "animations/fire_reload.py",
+        "entry": "build_action",
+        "start": 1,
+        "end": 120,
+        "step": 2,
+        "gif_fps": 12,
+        "hero_frame": 14
+      }
+    ]
+  },
+  "qa": {
+    "enabled": true,
+    "strict": true,
+    "max_triangles": 150000,
+    "require_uvs": true,
+    "max_bone_influences": 4
+  },
+  "export": {
+    "formats": ["blend", "glb", "fbx"],
+    "engine_profile": "gltf_standard",
+    "render_engine": "eevee",
+    "export_images": true,
+    "export_gifs": true,
+    "image_resolution": [1280, 960],
+    "gif_resolution": [640, 640],
+    "eevee_samples": 16,
+    "gif_samples": 10
+  }
+}
